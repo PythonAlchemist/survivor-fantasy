@@ -831,4 +831,122 @@ export const s51Episodes: Episode[] = [
       { player: "thienan", type: "survive_episode" },
     ],
   },
+  {
+    episode: 10,
+    title: "Sorting Hogs",
+    airDate: "2026-11-25",
+    events: [
+      // --- Double Tribal Council episode (Days 18 and 19): the final nine
+      // went to Tribal twice with the same pool of players, so each Tribal
+      // is scored on its own, following the episode-5 precedent for two
+      // Tribals in one episode. A player can therefore bank survive_tribal
+      // twice, and Carter banks a full Tribal's worth of points on Day 18
+      // before going home on Day 19. ---
+
+      // --- Day 18 Combined Reward/Immunity Challenge "Track Sabbath"
+      // (balance a ball on two ropes along a narrowing beam, last person
+      // standing): one challenge, not two, so Mike scores
+      // individual_immunity only and no separate individual_reward for the
+      // PB&J, chips, lemonade and brownies -- same ruling as episodes 3-5
+      // and 8. Mike shared the meal with Cristian, Maggie and Sharonda;
+      // invited guests are not winners, so they score nothing, matching
+      // the episode-8 treatment of Jelly and Kristin. ---
+      { player: "mike", type: "individual_immunity" },
+
+      // --- Day 19 Immunity Challenge "Game is Afoot" (feet only: unwind a
+      // rope, stack blocks in a circle, plant the flag): immunity only,
+      // with no reward attached, so this one is a clean
+      // individual_immunity for Cristian. ---
+      { player: "cristian", type: "individual_immunity" },
+
+      // --- Idols & Advantages: nothing scored, at either Tribal. The only
+      // idol in play all episode was Devin's fake -- the one he planted
+      // and "found" with Maggie on Day 17 -- and she had already worked
+      // out it was a plant, so the bluff died without a vote behind it.
+      // Fake idols do not score (episode-5 and episode-9 precedent).
+      // Carter still held the real idol Rob handed him on his way out in
+      // episode 3 and went home with it unplayed; it was never a new find
+      // and never played, so there is nothing to log. No Shots in the Dark
+      // were played at either Tribal. ---
+
+      // --- Day 18 Tribal Council (Tribal Council 11): Survive Tribal,
+      // all 9 attendees minus Maggie. Sharonda ran the swing, telling Mike
+      // that Maggie was coming for him and telling Cristian that Maggie
+      // was coming for her, which peeled Carter and Cristian off the plan
+      // they had just made to vote Devin. ---
+      { player: "carter", type: "survive_tribal" },
+      { player: "cristian", type: "survive_tribal" },
+      { player: "devin", type: "survive_tribal" },
+      { player: "eric", type: "survive_tribal" },
+      { player: "jelly", type: "survive_tribal" },
+      { player: "mike", type: "survive_tribal" },
+      { player: "sharonda", type: "survive_tribal" },
+      { player: "thienan", type: "survive_tribal" },
+
+      // --- Day 18 Correct Vote: Maggie 7-1-1. Carter, Cristian, Devin,
+      // Eric, Jelly, Mike and Sharonda wrote Maggie; Thien An was left out
+      // of the plan and wrote Devin; Maggie wrote Jelly. ---
+      { player: "carter", type: "correct_vote" },
+      { player: "cristian", type: "correct_vote" },
+      { player: "devin", type: "correct_vote" },
+      { player: "eric", type: "correct_vote" },
+      { player: "jelly", type: "correct_vote" },
+      { player: "mike", type: "correct_vote" },
+      { player: "sharonda", type: "correct_vote" },
+
+      // --- Day 18 Zero Votes Received: everyone at that Tribal except
+      // Maggie (7), Devin (1, from Thien An) and Jelly (1, from Maggie). ---
+      { player: "carter", type: "zero_votes_received" },
+      { player: "cristian", type: "zero_votes_received" },
+      { player: "eric", type: "zero_votes_received" },
+      { player: "mike", type: "zero_votes_received" },
+      { player: "sharonda", type: "zero_votes_received" },
+      { player: "thienan", type: "zero_votes_received" },
+
+      // --- Day 19 Tribal Council (Tribal Council 12): Survive Tribal, all
+      // 8 attendees minus Carter. The majority moved on Carter
+      // specifically to get him out before he could play the idol he was
+      // still carrying. ---
+      { player: "cristian", type: "survive_tribal" },
+      { player: "devin", type: "survive_tribal" },
+      { player: "eric", type: "survive_tribal" },
+      { player: "jelly", type: "survive_tribal" },
+      { player: "mike", type: "survive_tribal" },
+      { player: "sharonda", type: "survive_tribal" },
+      { player: "thienan", type: "survive_tribal" },
+
+      // --- Day 19 Correct Vote: Carter 5-2-1. Devin, Eric, Jelly, Mike
+      // and Sharonda wrote Carter; Carter and Cristian wrote Thien An;
+      // Thien An wrote Mike. Cristian wins immunity and still misses the
+      // vote. ---
+      { player: "devin", type: "correct_vote" },
+      { player: "eric", type: "correct_vote" },
+      { player: "jelly", type: "correct_vote" },
+      { player: "mike", type: "correct_vote" },
+      { player: "sharonda", type: "correct_vote" },
+
+      // --- Day 19 Zero Votes Received: everyone at that Tribal except
+      // Carter (5), Thien An (2) and Mike (1). Sharonda is now the only
+      // player left who has never received a vote all season. ---
+      { player: "cristian", type: "zero_votes_received" },
+      { player: "devin", type: "zero_votes_received" },
+      { player: "eric", type: "zero_votes_received" },
+      { player: "jelly", type: "zero_votes_received" },
+      { player: "sharonda", type: "zero_votes_received" },
+
+      // --- Voted Out: Maggie (7-1-1, Day 18, 4th jury member) and Carter
+      // (5-2-1, Day 19, 5th jury member). ---
+      { player: "maggie", type: "voted_out" },
+      { player: "carter", type: "voted_out" },
+
+      // --- Survive Episode (all 7 remaining players) ---
+      { player: "cristian", type: "survive_episode" },
+      { player: "devin", type: "survive_episode" },
+      { player: "eric", type: "survive_episode" },
+      { player: "jelly", type: "survive_episode" },
+      { player: "mike", type: "survive_episode" },
+      { player: "sharonda", type: "survive_episode" },
+      { player: "thienan", type: "survive_episode" },
+    ],
+  },
 ];
