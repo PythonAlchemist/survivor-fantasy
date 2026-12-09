@@ -949,4 +949,114 @@ export const s51Episodes: Episode[] = [
       { player: "thienan", type: "survive_episode" },
     ],
   },
+  {
+    episode: 11,
+    title: "My Fangs Feel a Little Sharp Today",
+    airDate: "2026-12-02",
+    events: [
+      // --- Day 20 Journey: a painted-nut draw sent Sharonda out alone by
+      // boat to finish the job Lewis started at the marooning -- chopping
+      // through the mast he failed to fell in episode 1. She got through
+      // it despite never having swung an axe, which won the tribe six
+      // days of rice (no category, same as Maggie's ep-5 pastries and the
+      // ep-6 summit feast) plus the season's first Safety Without Choice.
+      // League ruling: this is scored as journey_win AND find_advantage.
+      // Episodes 3, 5 and 8 all logged journey advantages as
+      // find_advantage with no journey_win, but each of those was a draw,
+      // a wager or a plain find -- episode 11 is the first journey with an
+      // actual task to complete and win, so the challenge itself scores
+      // too. ---
+      { player: "sharonda", type: "journey_win" },
+      { player: "sharonda", type: "find_advantage" },
+
+      // --- Day 21 Combined Reward/Immunity Challenge "DDD" (spin inside a
+      // metal frame to wind in a buoy, spin again, carry letter blocks
+      // over a balance beam, solve the word puzzle): one challenge, not
+      // two, so Sharonda scores individual_immunity only and no separate
+      // individual_reward for the hamburgers, fries and soft drinks --
+      // same ruling as episodes 3-5, 8 and 10. She shared the meal with
+      // Devin and Jelly, and invited guests are not winners, so they
+      // score nothing (episode-8 and episode-10 precedent). Eric took the
+      // snub badly and it pushed him into a defensive Tribal. ---
+      { player: "sharonda", type: "individual_immunity" },
+
+      // --- Idols & Advantages: no new finds, and no
+      // use_advantage_successfully for either advantage played.
+      //
+      // Sharonda played her Safety Without Choice on Devin, pulling him
+      // out of Tribal before the vote -- safe, but with no ballot and no
+      // view of the blindside ("he's already in the dark about the vote
+      // anyway"). League ruling: not scored as used successfully. The
+      // episode-5 test is whether the advantage changed the outcome, and
+      // this one did not -- Cristian leaves 4-2 with Devin gone and 4-3
+      // with him there. It is distinguished from episode 8 (Eric's extra
+      // vote never cast) only in that this one was actually played.
+      //
+      // Cristian handed his episode-8 journey Extra Vote to Jelly to keep
+      // it out of reach of a Knowledge Is Power he suspected was in play.
+      // A transfer is not a new find and has no matching category, same as
+      // Rob's ep-3 idol handoff and Maggie's ep-5 extra-vote handoff.
+      // Jelly played it and split her two ballots between Cristian and
+      // Thien An; the second one landed on a non-boot and changed nothing,
+      // so it fails the same decisiveness test.
+      //
+      // Cristian was still carrying the real idol Carter passed him on his
+      // way out in episode 10 -- also a transfer, never a find -- and went
+      // home with it in his pocket, unplayed, for the second straight
+      // episode that an idol left the game that way. ---
+
+      // --- Survive Tribal Council (Tribal Council 13): all 7 attendees
+      // minus Cristian. Devin is credited even though Sharonda's advantage
+      // marched him out before a single vote was read -- he attended and
+      // he survived, which is the attendees-minus-the-boot pattern used
+      // since episode 1 and extended to a no-vote Tribal in episode 9. ---
+      { player: "devin", type: "survive_tribal" },
+      { player: "eric", type: "survive_tribal" },
+      { player: "jelly", type: "survive_tribal" },
+      { player: "mike", type: "survive_tribal" },
+      { player: "sharonda", type: "survive_tribal" },
+      { player: "thienan", type: "survive_tribal" },
+
+      // --- Correct Vote: Cristian 4-2. Jelly, Mike, Sharonda and Thien An
+      // wrote Cristian; Cristian wrote Thien An, as did Jelly's extra
+      // ballot. Jelly gets one correct_vote, not two, for voting twice --
+      // one per Tribal, the ep-5 and ep-8 treatment. Devin cast no vote
+      // (removed by the Safety Without Choice) and Eric cast none either
+      // (playing a Shot in the Dark forfeits your vote), so neither can
+      // score here. ---
+      { player: "jelly", type: "correct_vote" },
+      { player: "mike", type: "correct_vote" },
+      { player: "sharonda", type: "correct_vote" },
+      { player: "thienan", type: "correct_vote" },
+
+      // --- Zero Votes Received at Tribal: everyone except Cristian (4) and
+      // Thien An (2). Eric qualifies -- he burned his vote on a Shot in
+      // the Dark that read "Not Safe", and then nobody wrote his name
+      // anyway, so the die he was spooked into playing cost him a ballot
+      // and bought him nothing. Sharonda still has not taken a single vote
+      // all season. ---
+      { player: "devin", type: "zero_votes_received" },
+      { player: "eric", type: "zero_votes_received" },
+      { player: "jelly", type: "zero_votes_received" },
+      { player: "mike", type: "zero_votes_received" },
+      { player: "sharonda", type: "zero_votes_received" },
+
+      // --- Voted Out: Cristian (4-2, Day 21, 6th jury member). Devin had
+      // started the week pushing to cut Cristian loose to build his own
+      // resume, and Sharonda ran it through instead -- then used her
+      // advantage to make sure Devin was not in the room for it. Eric's
+      // Shot in the Dark drew "Not Safe"; no category exists for a SitD
+      // play, so it is not scored (ep-6 and ep-8 precedent). Cristian
+      // remains undrafted, so the -3 lands on no roster. ---
+      { player: "cristian", type: "voted_out" },
+
+      // --- Survive Episode (all 6 remaining players) ---
+      { player: "devin", type: "survive_episode" },
+      { player: "eric", type: "survive_episode" },
+      { player: "jelly", type: "survive_episode" },
+      { player: "mike", type: "survive_episode" },
+      { player: "sharonda", type: "survive_episode" },
+      { player: "thienan", type: "survive_episode" },
+    ],
+  },
 ];
