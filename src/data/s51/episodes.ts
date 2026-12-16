@@ -1059,4 +1059,82 @@ export const s51Episodes: Episode[] = [
       { player: "thienan", type: "survive_episode" },
     ],
   },
+  {
+    episode: 12,
+    title: "My Time Is Up",
+    airDate: "2026-12-09",
+    events: [
+      // --- Day 22 Reward Challenge "Attachment Issues" (all six roped to
+      // one line, leap into the ocean and haul through a series of
+      // obstacles; first to finish wins): a SEPARATE challenge from
+      // immunity this week, same as episodes 7 and 9, so both score. Jelly
+      // got there first and won the loved-ones visit -- Mexican food with
+      // her father John on his birthday. She took Mike and Sharonda, and
+      // invited guests are not winners, so they score nothing here
+      // (episode-8, -10 and -11 precedent; distinguished from episode 9,
+      // where the winning *team* of five all scored because the team
+      // itself won). Devin begged to be taken so he could see his mother,
+      // was left behind, and spent the rest of the episode on it. ---
+      { player: "jelly", type: "individual_reward" },
+
+      // --- Day 23 Immunity Challenge "Stacked Up" (balance on a wobbly
+      // beam, stack balls on a stand with a long pole, top it with the
+      // celebratory whale): Mike beat Thien An to the whale on his 33rd
+      // birthday for his third individual immunity of the season, after
+      // episodes 7 and 10. Thien An's last ball would not seat, and losing
+      // that race is what put her on the block. ---
+      { player: "mike", type: "individual_immunity" },
+
+      // --- Idols & Advantages: nothing found and nothing played, the
+      // first clean week on that front since episode 9. Every idol and
+      // advantage in the season is accounted for and out of the game --
+      // Cristian carried the last real idol out in his pocket in episode
+      // 11 without playing it. ---
+
+      // --- Survive Tribal Council (Tribal Council 14, Tovuto): all 6
+      // attendees minus Thien An. Mike counts despite wearing the
+      // necklace -- attended and survived, the episode-7 treatment. ---
+      { player: "devin", type: "survive_tribal" },
+      { player: "eric", type: "survive_tribal" },
+      { player: "jelly", type: "survive_tribal" },
+      { player: "mike", type: "survive_tribal" },
+      { player: "sharonda", type: "survive_tribal" },
+
+      // --- Correct Vote: Thien An 4-2. Eric, Jelly, Mike and Sharonda
+      // wrote Thien An; Devin and Thien An wrote Eric. The plan going in
+      // was Eric, and Devin blew it up himself -- a mid-Tribal tirade that
+      // laid out his and Jelly's whole game in front of everyone sent
+      // Jelly and Sharonda into a side conversation where they dropped the
+      // promise they had made him and moved the vote to Thien An. Devin
+      // stuck with Eric and missed. ---
+      { player: "eric", type: "correct_vote" },
+      { player: "jelly", type: "correct_vote" },
+      { player: "mike", type: "correct_vote" },
+      { player: "sharonda", type: "correct_vote" },
+
+      // --- Zero Votes Received at Tribal: everyone except Thien An (4)
+      // and Eric (2). Eric is the rare player to take votes, cast a
+      // correct vote and survive in the same Tribal -- he was the target
+      // until the side deal moved, and he still wrote the right name.
+      // Sharonda finishes the pre-finale run without a single vote against
+      // her all season. ---
+      { player: "devin", type: "zero_votes_received" },
+      { player: "jelly", type: "zero_votes_received" },
+      { player: "mike", type: "zero_votes_received" },
+      { player: "sharonda", type: "zero_votes_received" },
+
+      // --- Voted Out: Thien An (4-2, Day 23, 6th place, 7th jury member).
+      // No Shot in the Dark was played this week -- she never played hers
+      // all season and leaves with it unused. The -3 lands on Mikayla, who
+      // now has only Devin left standing. ---
+      { player: "thienan", type: "voted_out" },
+
+      // --- Survive Episode (final 5) ---
+      { player: "devin", type: "survive_episode" },
+      { player: "eric", type: "survive_episode" },
+      { player: "jelly", type: "survive_episode" },
+      { player: "mike", type: "survive_episode" },
+      { player: "sharonda", type: "survive_episode" },
+    ],
+  },
 ];
