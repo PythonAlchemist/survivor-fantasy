@@ -64,13 +64,19 @@ describe("getDraftGrades", () => {
     expect(beats.slice(5).some(Boolean)).toBe(false);
   });
 
-  it("calls a pick that beat its slot a beat", () => {
-    expect(byPlayer("sharonda").verdict).toBe("beat");
-    expect(byPlayer("eric").verdict).toBe("beat");
-    expect(byPlayer("carter").verdict).toBe("beat");
+  it("describes a pick that outran its slot as ahead, not as a win", () => {
+    expect(byPlayer("sharonda").verdict).toBe("ahead");
+    expect(byPlayer("eric").verdict).toBe("ahead");
+    // Carter and Ori ran ahead of their slots but returned less than the
+    // undrafted player, so the slot verdict must stay descriptive: calling
+    // either a "win" would contradict the replacement waterline above them.
+    expect(byPlayer("carter").verdict).toBe("ahead");
+    expect(byPlayer("carter").overReplacement).toBeLessThan(0);
+    expect(byPlayer("ori").verdict).toBe("ahead");
+    expect(byPlayer("ori").overReplacement).toBeLessThan(0);
   });
 
-  it("calls an early pick that returned near its slot par, not a miss", () => {
+  it("calls an early pick that returned near its slot par, not behind", () => {
     expect(byPlayer("mike").slotDelta).toBe(-4);
     expect(byPlayer("mike").verdict).toBe("par");
     expect(byPlayer("jelly").verdict).toBe("par");
@@ -78,11 +84,11 @@ describe("getDraftGrades", () => {
     expect(byPlayer("lewis").verdict).toBe("par");
   });
 
-  it("calls a pick that fell more than a fifth of the field short a miss", () => {
+  it("describes a pick that fell more than a fifth of the field short as behind", () => {
     expect(byPlayer("maggie").slotDelta).toBe(-5);
-    expect(byPlayer("maggie").verdict).toBe("missed");
-    expect(byPlayer("brady").verdict).toBe("missed");
-    expect(byPlayer("aaliyah").verdict).toBe("missed");
+    expect(byPlayer("maggie").verdict).toBe("behind");
+    expect(byPlayer("brady").verdict).toBe("behind");
+    expect(byPlayer("aaliyah").verdict).toBe("behind");
   });
 
   it("grades the worst pick in the draft", () => {

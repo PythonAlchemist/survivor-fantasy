@@ -19,10 +19,13 @@ function ordinal(n: number): string {
   return `${n}${["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 }
 
+// Descriptive, not evaluative. Running ahead of your slot is a direction, not a
+// win: a late pick can be ahead of its slot and still have returned less than
+// the undrafted player. Whether a pick was good is replacement level's job.
 const VERDICT = {
-  beat: { mark: "▲", label: "beat its slot", className: "text-emerald-400" },
-  par: { mark: "·", label: "about par", className: "text-gray-400" },
-  missed: { mark: "▼", label: "missed its slot", className: "text-red-400" },
+  ahead: { mark: "▲", label: "ahead of its slot", className: "text-emerald-400" },
+  par: { mark: "·", label: "par for its slot", className: "text-gray-400" },
+  behind: { mark: "▼", label: "behind its slot", className: "text-red-400" },
 } as const;
 
 const GRID =
@@ -124,7 +127,13 @@ export default function DraftGradeTable({ data }: { data: DraftGrades }) {
         Picks are ordered by where their player finished in points. &ldquo;vs slot&rdquo; is
         the pick number minus that finish, so pick 20 finishing 1st is +19. An early pick
         that lands within {Math.ceil(grades.length / 5)} places of its slot counts as par,
-        because pick 1 can do no better than break even.
+        because pick 1 can do no better than break even. Tied totals share the better
+        finish, so two players can both read 8th.
+      </p>
+      <p className="text-gray-500 text-sm mt-3 max-w-prose">
+        Running ahead of your slot and beating replacement are different tests. A late pick
+        can clear the first and still fail the second — Ori went 17th and finished 13th, so
+        he is ahead of his slot, and he still returned less than the player nobody drafted.
       </p>
     </div>
   );

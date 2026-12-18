@@ -109,7 +109,7 @@ export function getPlayerEpisodeBreakdown(seasonKey: string, playerId: string): 
     });
 }
 
-export type DraftVerdict = "beat" | "par" | "missed";
+export type DraftVerdict = "ahead" | "par" | "behind";
 
 export interface DraftGrade {
   pickNo: number;
@@ -125,9 +125,12 @@ export interface DraftGrade {
   /** points - replacement.points, or null when every castaway was drafted. */
   overReplacement: number | null;
   /**
-   * Whether the pick returned the slot it cost. "par" covers picks that landed
-   * within a fifth of the field of their slot, so an early pick that delivered
-   * a top finish is not graded as a miss for failing to finish first.
+   * How the pick's finish compares to the slot it cost. Deliberately
+   * descriptive rather than evaluative: a late pick can run ahead of its slot
+   * while still returning less than the undrafted player, so "ahead" states a
+   * direction and makes no claim that the pick was good. Whether a pick was
+   * good is replacement level's job. "par" covers finishes within a fifth of
+   * the field of the slot, because pick 1 cannot do better than break even.
    */
   verdict: DraftVerdict;
 }
@@ -188,8 +191,8 @@ export function getDraftGrades(seasonKey: string): DraftGrades | null {
   // would grade as a miss however well its player actually did.
   const parBand = Math.ceil(draft.length / 5);
   const verdictFor = (slotDelta: number): DraftVerdict => {
-    if (slotDelta > 0) return "beat";
-    return slotDelta >= -parBand ? "par" : "missed";
+    if (slotDelta > 0) return "ahead";
+    return slotDelta >= -parBand ? "par" : "behind";
   };
 
   const grades: DraftGrade[] = draft
