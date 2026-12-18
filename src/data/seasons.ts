@@ -4,6 +4,8 @@ import { episodes as s50Episodes, type Episode } from "./episodes";
 import { s51Players } from "./s51/players";
 import { s51Teams } from "./s51/teams";
 import { s51Episodes } from "./s51/episodes";
+import { s51Draft } from "./s51/draft";
+import type { DraftPick } from "./draft";
 
 export interface Season {
   key: string;
@@ -15,6 +17,8 @@ export interface Season {
   players: Record<string, Player>;
   teams: Team[];
   episodes: Episode[];
+  /** Draft order, where a pick-by-pick record exists for the season. */
+  draft?: DraftPick[];
 }
 
 export const seasons: Record<string, Season> = {
@@ -39,6 +43,7 @@ export const seasons: Record<string, Season> = {
     players: s51Players,
     teams: s51Teams,
     episodes: s51Episodes,
+    draft: s51Draft,
   },
 };
 
