@@ -85,3 +85,34 @@ picks clear replacement level, which is the page's central finding.
 
 - Exact table-versus-chart treatment, and how the replacement line is
   drawn visually.
+
+## Amendment, 2026-12-18: ranking changed to finish rank
+
+Shipped as approach C, the page sorted by slot delta. In review the league
+owner rejected that ordering, correctly: slot delta is bounded above by the
+pick number, so pick 1 can score no better than 0 while pick 20 can reach
++19. Early picks could therefore never grade well however good their player
+turned out. Mike (pick 1, finished 5th of 20, 79 pts) and Jelly (pick 2,
+finished 4th, 84 pts) were rendered in red as busts alongside Brady (pick 4,
+finished 12th, 29 pts), which the owner flagged as plainly wrong.
+
+Revised, and now the shipped behaviour:
+
+- **Order is finish rank** — where the player ended up in points among the 20
+  drafted — tie-broken by the earlier pick. Pick number is shown alongside and
+  is no longer the sort.
+- **Slot delta survives as a verdict, not the ranking.** Each pick is graded
+  `beat` (delta > 0), `par` (delta within a fifth of the field of its slot,
+  so `-4..0` for a 20-pick draft), or `missed` (worse than that). The par band
+  exists precisely because an early pick cannot break even by any other route.
+- **The replacement waterline is now drawable as the spec first imagined it.**
+  Under the delta sort the five above-replacement picks fell at positions 1,
+  2, 4, 13 and 14, so no single cut separated them and the reference had to be
+  carried by per-row marks. Ordered by finish, and because replacement level
+  is a points threshold, those five form one unbroken run at the top — so the
+  single labelled divider is restored and the per-row gold rules are dropped
+  as redundant.
+
+The anti-goal is unchanged and still honoured: no fitted curve, no projected
+points, no modeled expectation. The par band is a stated, fixed fraction of
+the field, not an estimate.

@@ -109,6 +109,8 @@ export function getPlayerEpisodeBreakdown(seasonKey: string, playerId: string): 
     });
 }
 
+export type DraftVerdict = "beat" | "par" | "missed";
+
 export interface DraftGrade {
   pickNo: number;
   round: number;
@@ -122,6 +124,12 @@ export interface DraftGrade {
   slotDelta: number;
   /** points - replacement.points, or null when every castaway was drafted. */
   overReplacement: number | null;
+  /**
+   * Whether the pick returned the slot it cost. "par" covers picks that landed
+   * within a fifth of the field of their slot, so an early pick that delivered
+   * a top finish is not graded as a miss for failing to finish first.
+   */
+  verdict: DraftVerdict;
 }
 
 /** The highest-scoring castaway nobody drafted: what was available for free. */
@@ -132,7 +140,7 @@ export interface ReplacementPlayer {
 }
 
 export interface DraftGrades {
-  /** Sorted by slotDelta descending, then points descending. */
+  /** Sorted by where the player finished, then by the earlier pick. */
   grades: DraftGrade[];
   replacement: ReplacementPlayer | null;
   aboveReplacementCount: number;
@@ -174,6 +182,16 @@ export function getDraftGrades(seasonKey: string): DraftGrades | null {
     .map((id) => ({ playerId: id, name: players[id].name, points: pointsFor(id) }))
     .sort((a, b) => b.points - a.points)[0] ?? null;
 
+  // A pick is "par" when it finished at, or within a fifth of the field of,
+  // the slot it was taken at. Slot delta is bounded above by the pick number
+  // (pick 1 can do no better than 0), so without a par band every early pick
+  // would grade as a miss however well its player actually did.
+  const parBand = Math.ceil(draft.length / 5);
+  const verdictFor = (slotDelta: number): DraftVerdict => {
+    if (slotDelta > 0) return "beat";
+    return slotDelta >= -parBand ? "par" : "missed";
+  };
+
   const grades: DraftGrade[] = draft
     .map((pick) => {
       const points = pointsFor(pick.playerId);
@@ -188,9 +206,10 @@ export function getDraftGrades(seasonKey: string): DraftGrades | null {
         pointsRank,
         slotDelta: pick.pickNo - pointsRank,
         overReplacement: replacement ? points - replacement.points : null,
+        verdict: verdictFor(pick.pickNo - pointsRank),
       };
     })
-    .sort((a, b) => b.slotDelta - a.slotDelta || b.points - a.points);
+    .sort((a, b) => a.pointsRank - b.pointsRank || a.pickNo - b.pickNo);
 
   return {
     grades,

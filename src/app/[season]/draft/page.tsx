@@ -33,7 +33,7 @@ export default async function DraftPage({ params }: { params: Promise<{ season: 
         </h1>
         <p className="text-gray-500 mt-2 max-w-lg">
           {data
-            ? `Every ${meta.title} pick ranked by how far it beat, or missed, the slot it was taken at.`
+            ? `Every ${meta.title} pick ranked by what its player actually returned, set against the slot it cost.`
             : `${meta.title} rosters are on record, but the draft order is not.`}
         </p>
       </div>

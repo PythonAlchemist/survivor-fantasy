@@ -42,9 +42,47 @@ describe("getDraftGrades", () => {
     expect(byPlayer("thienan").overReplacement).toBe(-2);
   });
 
-  it("sorts by slot delta, then by points", () => {
-    expect(s51().grades.slice(0, 3).map((g) => g.playerId)).toEqual(["sharonda", "eric", "carter"]);
-    expect(s51().grades.at(-1)!.playerId).toBe("brady");
+  it("sorts by where the player finished, then by pick number", () => {
+    expect(s51().grades.slice(0, 5).map((g) => g.playerId)).toEqual([
+      "sharonda",
+      "devin",
+      "eric",
+      "jelly",
+      "mike",
+    ]);
+    expect(s51().grades.at(-1)!.playerId).toBe("aaliyah");
+  });
+
+  it("orders a tied pair by the earlier pick", () => {
+    const ids = s51().grades.map((g) => g.playerId);
+    expect(ids.indexOf("maggie")).toBeLessThan(ids.indexOf("lewis"));
+  });
+
+  it("puts every above-replacement pick in one unbroken run at the top", () => {
+    const beats = s51().grades.map((g) => g.overReplacement !== null && g.overReplacement >= 0);
+    expect(beats.slice(0, 5)).toEqual([true, true, true, true, true]);
+    expect(beats.slice(5).some(Boolean)).toBe(false);
+  });
+
+  it("calls a pick that beat its slot a beat", () => {
+    expect(byPlayer("sharonda").verdict).toBe("beat");
+    expect(byPlayer("eric").verdict).toBe("beat");
+    expect(byPlayer("carter").verdict).toBe("beat");
+  });
+
+  it("calls an early pick that returned near its slot par, not a miss", () => {
+    expect(byPlayer("mike").slotDelta).toBe(-4);
+    expect(byPlayer("mike").verdict).toBe("par");
+    expect(byPlayer("jelly").verdict).toBe("par");
+    expect(byPlayer("thienan").verdict).toBe("par");
+    expect(byPlayer("lewis").verdict).toBe("par");
+  });
+
+  it("calls a pick that fell more than a fifth of the field short a miss", () => {
+    expect(byPlayer("maggie").slotDelta).toBe(-5);
+    expect(byPlayer("maggie").verdict).toBe("missed");
+    expect(byPlayer("brady").verdict).toBe("missed");
+    expect(byPlayer("aaliyah").verdict).toBe("missed");
   });
 
   it("grades the worst pick in the draft", () => {
