@@ -108,3 +108,93 @@ export function getPlayerEpisodeBreakdown(seasonKey: string, playerId: string): 
       return { episode: ep.episode, title: ep.title, points, events };
     });
 }
+
+export interface DraftGrade {
+  pickNo: number;
+  round: number;
+  drafter: string;
+  playerId: string;
+  name: string;
+  points: number;
+  /** 1 = top scorer among drafted picks. Ties share the better rank. */
+  pointsRank: number;
+  /** pickNo - pointsRank. Positive means the pick beat its slot. */
+  slotDelta: number;
+  /** points - replacement.points, or null when every castaway was drafted. */
+  overReplacement: number | null;
+}
+
+/** The highest-scoring castaway nobody drafted: what was available for free. */
+export interface ReplacementPlayer {
+  playerId: string;
+  name: string;
+  points: number;
+}
+
+export interface DraftGrades {
+  /** Sorted by slotDelta descending, then points descending. */
+  grades: DraftGrade[];
+  replacement: ReplacementPlayer | null;
+  aboveReplacementCount: number;
+}
+
+/**
+ * Grade every pick in a season's draft on return versus cost.
+ *
+ * Ranks are competition ranks over the drafted picks only, so pick number and
+ * points rank share a 1..N scale and their difference is meaningful. The
+ * undrafted field is deliberately excluded from the ranking and surfaced
+ * separately as replacement level.
+ *
+ * Returns null for a season with no recorded draft order.
+ */
+export function getDraftGrades(seasonKey: string): DraftGrades | null {
+  const { draft, players } = season(seasonKey);
+  if (!draft) return null;
+
+  const playerScores = getPlayerScores(seasonKey);
+  const pointsFor = (id: string) => playerScores[id]?.total ?? 0;
+
+  // Competition ranking over drafted picks: a tied group all take the rank of
+  // the group's first member, and the next distinct total skips accordingly.
+  const descending = [...draft].sort((a, b) => pointsFor(b.playerId) - pointsFor(a.playerId));
+  const rankByPlayerId = new Map<string, number>();
+  descending.forEach((pick, index) => {
+    const pts = pointsFor(pick.playerId);
+    const tiedWithPrevious = index > 0 && pointsFor(descending[index - 1].playerId) === pts;
+    rankByPlayerId.set(
+      pick.playerId,
+      tiedWithPrevious ? rankByPlayerId.get(descending[index - 1].playerId)! : index + 1
+    );
+  });
+
+  const draftedIds = new Set(draft.map((p) => p.playerId));
+  const replacement = Object.keys(players)
+    .filter((id) => !draftedIds.has(id))
+    .map((id) => ({ playerId: id, name: players[id].name, points: pointsFor(id) }))
+    .sort((a, b) => b.points - a.points)[0] ?? null;
+
+  const grades: DraftGrade[] = draft
+    .map((pick) => {
+      const points = pointsFor(pick.playerId);
+      const pointsRank = rankByPlayerId.get(pick.playerId)!;
+      return {
+        pickNo: pick.pickNo,
+        round: pick.round,
+        drafter: pick.drafter,
+        playerId: pick.playerId,
+        name: playerScores[pick.playerId]?.name ?? pick.playerId,
+        points,
+        pointsRank,
+        slotDelta: pick.pickNo - pointsRank,
+        overReplacement: replacement ? points - replacement.points : null,
+      };
+    })
+    .sort((a, b) => b.slotDelta - a.slotDelta || b.points - a.points);
+
+  return {
+    grades,
+    replacement,
+    aboveReplacementCount: grades.filter((g) => g.overReplacement !== null && g.overReplacement >= 0).length,
+  };
+}
