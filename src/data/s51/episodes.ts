@@ -1137,4 +1137,118 @@ export const s51Episodes: Episode[] = [
       { player: "sharonda", type: "survive_episode" },
     ],
   },
+  {
+    episode: 13,
+    title: "Heavy Is the Head That Wears the Crown",
+    airDate: "2026-12-16",
+    events: [
+      // --- Finale, Days 24-26. Final 5: Devin, Eric, Jelly, Mike,
+      // Sharonda. Two Tribals and a Final Tribal Council, each scored on
+      // its own, following the s50 finale and the episode-5 and -10
+      // precedent for multiple Tribals in one episode. ---
+
+      // === FINAL 5 ===
+
+      // --- Day 24 Combined Reward/Immunity Challenge (start perched on a
+      // high pole, bucket water down a chute to release a key, swim it
+      // back, then run two balls along a winding snake track): one
+      // challenge, so Sharonda scores individual_immunity only and no
+      // separate individual_reward for the steak, potatoes, wine and
+      // cheesecake -- the standing ruling from episodes 3-5, 8, 10 and 11.
+      // She took Jelly on the reward; invited guests are not winners and
+      // score nothing (episodes 8, 10, 11 and 12). ---
+      { player: "sharonda", type: "individual_immunity" },
+
+      // --- Tribal Council 15 (Day 24), Mike 4-1: Devin, Eric, Jelly and
+      // Sharonda wrote Mike; Mike wrote Eric. With Sharonda immune and
+      // Mike's three immunity wins and helicopter ride on the resume, the
+      // other four moved on him as the last real threat left. Mike saw it
+      // coming and fired at Eric. ---
+      { player: "devin", type: "survive_tribal" },
+      { player: "eric", type: "survive_tribal" },
+      { player: "jelly", type: "survive_tribal" },
+      { player: "sharonda", type: "survive_tribal" },
+
+      { player: "devin", type: "correct_vote" },
+      { player: "eric", type: "correct_vote" },
+      { player: "jelly", type: "correct_vote" },
+      { player: "sharonda", type: "correct_vote" },
+
+      // Eric took Mike's lone vote, so he is the only survivor of this
+      // Tribal who misses zero_votes_received -- the second straight week
+      // he has absorbed votes and still voted correctly.
+      { player: "devin", type: "zero_votes_received" },
+      { player: "jelly", type: "zero_votes_received" },
+      { player: "sharonda", type: "zero_votes_received" },
+
+      // Mike: 5th place, 8th jury member.
+      { player: "mike", type: "voted_out" },
+
+      // === FINAL 4 ===
+
+      // --- Day 25 Final Immunity Challenge (smash a crate for a key,
+      // free a machete, chop a rope, build a ladder from rope rungs, then
+      // solve the whale puzzle at the top): no reward attached, so Eric's
+      // win is a clean individual_immunity -- the same distinction drawn
+      // for Cristian's second-night win in episode 10. It is Eric's first
+      // and only individual immunity of the season, and it bought him the
+      // decision the episode title comes from. ---
+      { player: "eric", type: "individual_immunity" },
+
+      // --- Tribal Council 16 (Day 25): no vote. Eric took Sharonda
+      // straight to the Final Three and sent Devin and Jelly to
+      // fire-making -- the first fire-making in the show's history where
+      // both players burned through their supplies and had to start over,
+      // after more than an hour with both fires out. Devin won it.
+      //
+      // survive_tribal goes to the three who walked out, the
+      // attendees-minus-the-boot pattern held to since episode 1 and
+      // applied to no-vote Tribals in episodes 9 and 11. No correct_vote
+      // or zero_votes_received, because no ballots were cast. ---
+      { player: "devin", type: "survive_tribal" },
+      { player: "eric", type: "survive_tribal" },
+      { player: "sharonda", type: "survive_tribal" },
+
+      // Jelly: 4th place, 9th jury member. Losing fire-making is scored as
+      // voted_out, the only category that fits an elimination at Tribal,
+      // exactly as Rizo's s50 fire-making loss was scored. There is no
+      // separate category for it and none was invented.
+      { player: "jelly", type: "voted_out" },
+
+      // === FINAL TRIBAL COUNCIL ===
+
+      // --- Tribal Council 17: Devin, Eric and Sharonda face a nine-person
+      // jury. ---
+      { player: "devin", type: "reach_ftc" },
+      { player: "eric", type: "reach_ftc" },
+      { player: "sharonda", type: "reach_ftc" },
+
+      // --- Jury Vote, Sharonda 9-0-0. All nine jurors -- Carter,
+      // Cristian, Jelly, Kilby, Kristin, Lewis, Maggie, Mike and Thien An
+      // -- wrote Sharonda. Devin and Eric received none, and are tied as
+      // runners-up at 2nd. One jury_vote event per ballot received, the
+      // s50 treatment. ---
+      { player: "sharonda", type: "jury_vote" },
+      { player: "sharonda", type: "jury_vote" },
+      { player: "sharonda", type: "jury_vote" },
+      { player: "sharonda", type: "jury_vote" },
+      { player: "sharonda", type: "jury_vote" },
+      { player: "sharonda", type: "jury_vote" },
+      { player: "sharonda", type: "jury_vote" },
+      { player: "sharonda", type: "jury_vote" },
+      { player: "sharonda", type: "jury_vote" },
+
+      // --- Sole Survivor: Sharonda Cox. She finished the season without a
+      // single vote cast against her and swept the jury -- the third
+      // Perfect Game in the show's history after J.T. Thomas (Tocantins)
+      // and John Cochran (Caramoan), and the first by a woman or a person
+      // of color. ---
+      { player: "sharonda", type: "sole_survivor" },
+
+      // --- Survive Episode (final 3, runners-up included, per s50) ---
+      { player: "devin", type: "survive_episode" },
+      { player: "eric", type: "survive_episode" },
+      { player: "sharonda", type: "survive_episode" },
+    ],
+  },
 ];
